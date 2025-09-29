@@ -10,6 +10,6 @@ High-level representation of aggregates & repositories (see [Domain Model Overvi
 
 
 ---
-← **Back:** [50_Domain_Bounded_Contexts](50_Domain_Bounded_Contexts)
+← **Back:** [Glossary — Ubiquitous Language](51_Ubiquitous_Language_Glossary)
 ↑ **Up:** [Home](Home)
-→ **Next:** [51_Ubiquitous_Language_Glossary](51_Ubiquitous_Language_Glossary)
+→ **Next:** [State Transitions](53_State_Transitions)

@@ -15,6 +15,7 @@
 - **Domain & Data**
   - [Bounded Contexts](50_Domain_Bounded_Contexts)
   - [Glossary — Ubiquitous Language](51_Ubiquitous_Language_Glossary)
+  - [Class & Aggregate Diagrams](52_Class_Aggregate_Diagrams)
   - [Logical Data Model](60_Data_Logical_Model)
   - [Data Classification](61_Data_Classification)
   - [Integrations Catalogue](62_Integrations_Catalogue)
@@ -32,6 +33,7 @@
   - [SLOs/SLIs](84_Ops_SLOs_SLIs)
   - [Backup/DR/BC](85_Backup_DR_BC)
   - [On-call & Escalation](86_Oncall_Escalation)
+  - [Playbooks](89_Ops_Playbooks)
 - **Testing & Quality**
   - [Testing Strategy](90_Testing_Strategy)
   - [Traceability Matrix](91_Traceability_Matrix)

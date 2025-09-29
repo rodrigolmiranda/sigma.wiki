@@ -480,3 +480,70 @@ Welcome. This wiki documents the **AS-IS** (current) behaviour of the platform.
 **Where do API specs live?** In service repos (source of truth). Catalogue links/versions live in `62_…`.
 
 ---
+
+## 20) Documentation Structure Extensions
+
+### Optional Extended Documentation
+
+The guide allows for optional extensions in specific number ranges:
+
+| Range | Purpose | Examples |
+|-------|---------|----------|
+| 11-19 | Business Extensions | Personas, Strategy, Pricing, SWOT |
+| 52-59 | Domain/Data Extensions | State machines, Events, Aggregates |
+| 64-69 | Governance Extensions | Compliance roadmap, Quality gates, RFCs |
+| 87-89 | Ops Extensions | Playbooks, Data exports, Procedures |
+| 99 | Future State | Vision, PRDs, TO-BE documentation |
+
+### Portal Page Organization
+
+Portal-specific pages use the `PG_` prefix pattern:
+- Format: `PG_<Portal>_<Number>_<Name>.md`
+- Examples: `PG_GA_22_Plans_Catalog.md`, `PG_TW_35_Ask.md`
+
+### AS-IS vs TO-BE Separation
+
+- **AS-IS Documentation:** Current deployed system only (main wiki)
+- **TO-BE Documentation:** Future state in separate directory (99_Future_State/)
+- **Mixed content:** Forbidden - maintain clear separation
+
+---
+
+## 21) Validation & Compliance
+
+### Required vs Optional Matrix
+
+**Core Required Files (Must Have):**
+- 00, 10, 20, 30, 40-44, 50-51, 60-63, 70-73, 80-86, 90-98
+
+**Conditionally Required:**
+- Portal sitemaps (97_Portal_*) - one per portal
+- ADR files - when architectural decisions exist
+
+**Optional Extensions:**
+- Business detail (11-19)
+- Technical detail (45-49, 52-59)
+- Governance extras (64-69)
+- Additional ops (87-89)
+
+### Test Coverage Mandate
+
+Every key element MUST have test coverage:
+- **Actions (`ACT:`)** → ≥1 `TEST:e2e`
+- **Workflows (`WF:`)** → ≥1 `TEST:contract`
+- **Aggregates (`AGG:`)** → ≥1 `TEST:unit`
+
+### CI Validation Checks
+
+Run `./validate_docs.sh` to check:
+- No duplicate numbering (except 97 for portals)
+- All required files present
+- Metadata headers complete
+- Navigation footers in place
+- No unauthorized 100+ series files
+
+---
+
+← **Back:** [Home](Home)
+↑ **Up:** [Home](Home)
+→ **Next:** [Business Overview](10_Business_Overview)
