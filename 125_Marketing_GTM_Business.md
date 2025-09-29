@@ -1,5 +1,11 @@
 # Marketing, GTM & Commercial (v2025-09-27)
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Positioning & Narrative
 
 **Group Intelligence** helps educators and creators turn messy chats into measurable learning and engagement. It is **multi‑platform** (Slack/Discord/Telegram), **affordable**, and **privacy‑aware**, with optional **YouTube Live** moderation and **Ask‑DB with citations**.

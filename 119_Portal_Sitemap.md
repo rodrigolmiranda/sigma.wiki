@@ -1,5 +1,11 @@
 # Portal Sitemap (Legacy Overview)
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 This page is superseded by the detailed per-portal site maps:
 
 * [Global Admin Portal Sitemap](portal_global_admin_sitemap.md)

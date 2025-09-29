@@ -1,5 +1,11 @@
 # Strategy & Phasing
 
+> **Status:** Active
+> **Owner:** Product Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Phase Overview
 
 | Phase | Focus | Key Modules | Primary Risk Mitigation | Exit Criteria |

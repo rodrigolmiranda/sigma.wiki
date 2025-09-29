@@ -1,5 +1,11 @@
 # Tenant Workspace Page: Broadcast History
 
+> **Status:** Active
+> **Owner:** Product Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Field | Value |
 |-------|-------|
 | Spec Version | 0.1.0 |

@@ -1,5 +1,11 @@
 # Playbook: Guardian Module
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Step | Action | Validation |
 |------|--------|-----------|
 | 1 | Define rule (severity, pattern) | Stored & versioned |

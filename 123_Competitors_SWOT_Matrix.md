@@ -1,5 +1,11 @@
 # Competitors, SWOT & Strategy (v2025-09-27)
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Competitors (snapshot)
 
 - **MyGroupMetrics** — WhatsApp engagement analytics; BR focus; 7‑day trial.

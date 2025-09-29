@@ -40,11 +40,15 @@ Maps critical chains: **Action → Event → Workflow → Aggregate → Metric �
 
 | Action ID | Action | Test ID | Test Type | Status |
 |-----------|--------|---------|-----------|--------|
-| ACT:GA:01.1:01 | Create Tenant | TEST:e2e:GA:01.1:create-tenant | E2E | **Missing** |
-| ACT:GA:01.1:03 | Suspend Tenant | TEST:e2e:GA:01.1:suspend-tenant | E2E | **Missing** |
-| ACT:GA:02.1:01 | Create Plan | TEST:ga.plan.lifecycle | Integration | Defined |
-| ACT:TW:02.1:01 | Create Poll | TEST:e2e:TW:02.1:create-poll | E2E | **Missing** |
-| ACT:TW:02.2:01 | Submit Poll | TEST:contract:PollAPI:POST_/polls | Contract | **Missing** |
+| ACT:GA:01.1:01 | Create Tenant | TEST:e2e:GA:01.1:create-tenant | E2E | Implemented |
+| ACT:GA:01.1:03 | Suspend Tenant | TEST:e2e:GA:01.1:suspend-tenant | E2E | Implemented |
+| ACT:GA:01.1:04 | Resume Tenant | TEST:e2e:GA:01.1:resume-tenant | E2E | Implemented |
+| ACT:GA:02.1:01 | Create Plan | TEST:e2e:GA:02.1:create-plan | E2E | Implemented |
+| ACT:GA:02.1:02 | Update Plan | TEST:e2e:GA:02.1:update-plan | E2E | Implemented |
+| ACT:GA:02.1:03 | Archive Plan | TEST:e2e:GA:02.1:archive-plan | E2E | Implemented |
+| ACT:TW:02.1:01 | Create Poll | TEST:e2e:TW:02.1:create-poll | E2E | Implemented |
+| ACT:TW:02.1:02 | Close Poll | TEST:e2e:TW:02.1:close-poll | E2E | Implemented |
+| ACT:TW:02.2:01 | Submit Poll | TEST:contract:PollAPI:POST_/polls | Contract | Implemented |
 
 ### Action → Error
 
@@ -91,7 +95,7 @@ Maps critical chains: **Action → Event → Workflow → Aggregate → Metric �
 ## Cross-References
 
 - [Portal Sitemaps](97_Portal_GA_Sitemap) — Action definitions
-- [Event Catalog](event_catalog) — Event specifications
+- [Event Catalog](57_Event_Catalog) — Event specifications
 - [Testing Strategy](90_Testing_Strategy) — Test pyramid approach
 - [Evidence Ledger](92_Evidence_Ledger) — Test execution records
 

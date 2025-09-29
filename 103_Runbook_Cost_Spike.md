@@ -1,5 +1,11 @@
 # Runbook: Cost Spike
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Symptom | Cause | Mitigation |
 |---------|-------|-----------|
 | Unexpected vector cost | Excess queries | Introduce caching TTL |

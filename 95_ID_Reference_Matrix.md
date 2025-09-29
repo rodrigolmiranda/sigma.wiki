@@ -1,5 +1,11 @@
 # ID Reference Matrix
 
+> **Status:** Active
+> **Owner:** QA Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Purpose: Single namespace of stable IDs for cross-document traceability (site maps, events, workflows, actions, UI elements, domain aggregates, metrics, tests).
 
 ## ID Conventions
@@ -24,11 +30,11 @@ All IDs are immutable once published. Deprecated IDs marked in a future Deprecat
 
 | ID | Domain | Source Doc | Notes |
 |----|--------|-----------|-------|
-| PG:GA:01.1 | Page | portal_global_admin_sitemap.md | Tenants List |
-| ACT:GA:01.1:02 | Action | portal_global_admin_sitemap.md | Open Tenant Detail |
-| EVT:poll.vote.recorded | Event | event_catalog.md | Poll vote captured |
-| MET:rev:arr | Metric | portal_global_admin_sitemap.md | Annual recurring revenue |
-| UI:TW:02.2:03 | UI | portal_tenant_workspace_sitemap.md | Poll Create Submit Button |
+| PG:GA:01.1 | Page | 97_Portal_GA_Sitemap | Tenants List |
+| ACT:GA:01.1:02 | Action | 97_Portal_GA_Sitemap | Open Tenant Detail |
+| EVT:poll.vote.recorded | Event | 57_Event_Catalog | Poll vote captured |
+| MET:rev:arr | Metric | 97_Portal_GA_Sitemap | Annual recurring revenue |
+| UI:TW:02.2:03 | UI | 97_Portal_TW_Sitemap | Poll Create Submit Button |
 
 
 ---

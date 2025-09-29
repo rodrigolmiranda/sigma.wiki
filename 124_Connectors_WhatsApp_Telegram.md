@@ -1,5 +1,11 @@
 # Connectors Deep Dive — WhatsApp & Telegram (v2025-09-27)
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Status: Draft (Phase 1 focus). WhatsApp is an "adjacent" channel (Beta) for outbound + limited inbound 1:1/session support; Telegram is a core Phase 1 ingest platform.
 
 

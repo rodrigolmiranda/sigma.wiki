@@ -1,5 +1,11 @@
 # Security, Privacy & Compliance (v2025-09-27)
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Frameworks & Standards
 - **ISO/IEC 27001/27002**: ISMS scope, risk assessment, control library; keys: access control, cryptography, operations, incident mgmt, supplier mgmt.
 - **SOC 2 (Security/Availability/Confidentiality)**: TSC mapping; monitoring; change mgmt; backups; DR.

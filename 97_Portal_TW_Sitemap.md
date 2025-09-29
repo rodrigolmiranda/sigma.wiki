@@ -1,5 +1,11 @@
 # Tenant Workspace Portal Sitemap
 
+> **Status:** Active
+> **Owner:** QA Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Portal ID: PORTAL_TENANT_WORKSPACE ("TW")
 
 Scope: Tenant-facing operational & analytical interface.

@@ -1,5 +1,11 @@
 # Incident Response
 
+> **Status:** Active
+> **Owner:** DevOps Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Severity | Definition | Target Acknowledgement | Target Resolution |
 |----------|-----------|------------------------|-------------------|
 | SEV1 | Ingest outage global | 15m | 2h |

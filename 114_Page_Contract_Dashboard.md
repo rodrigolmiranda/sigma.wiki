@@ -1,5 +1,11 @@
 # Page Contract: Dashboard
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Field/Widget | Source | Update Interval | Role Visibility | Notes |
 |--------------|--------|----------------|-----------------|-------|
 | Active Polls Count | polls table | Real-time | All (Viewer limited) | Limit viewer detail |

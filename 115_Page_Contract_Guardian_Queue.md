@@ -1,5 +1,11 @@
 # Page Contract: Guardian Queue
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Purpose: Triage and resolve flags.
 
 ## Components

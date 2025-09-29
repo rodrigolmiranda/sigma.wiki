@@ -1,5 +1,11 @@
 # Analytics Events Mapping
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Source Event | Transformation | Target Table.Field |
 |--------------|---------------|--------------------|
 | message.ingested | Count per tenant/day | metrics_daily.messages |

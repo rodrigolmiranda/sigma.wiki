@@ -1,5 +1,11 @@
 # Documentation Naming Conventions
 
+> **Status:** Active
+> **Owner:** QA Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Purpose: Keep a scalable, predictable structure as page-level specs grow.
 
 ## File Naming Pattern (Portal Pages)

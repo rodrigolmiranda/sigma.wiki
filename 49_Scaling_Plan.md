@@ -1,5 +1,11 @@
 # Scaling Plan
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Capacity Assumptions (Phase 1)
 
 | Metric | Assumption |

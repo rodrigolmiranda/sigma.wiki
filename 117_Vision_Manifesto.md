@@ -1,5 +1,11 @@
 # Vision Manifesto
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Problem
 
 Communities and educational cohorts operate across fragmented chat platforms creating visibility gaps, weak safety oversight, and low-signal engagement metrics.

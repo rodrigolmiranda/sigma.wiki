@@ -1,5 +1,11 @@
 # UX Patterns
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Pattern | Context | Purpose |
 |---------|---------|---------|
 | Empty State with Action | No polls yet | Encourage creation |

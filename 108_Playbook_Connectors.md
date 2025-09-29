@@ -1,5 +1,11 @@
 # Playbook: Connectors
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Step | Action | Validation |
 |------|--------|-----------|
 | 1 | Register app / bot in platform | Credentials stored (Key Vault) |

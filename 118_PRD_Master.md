@@ -1,5 +1,11 @@
 # PRD Master
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Scope
 
 Cross-platform chat intelligence & engagement: ingest, normalize, analyze, engage (polls/broadcasts), protect (guardian), augment (Ask‑DB).

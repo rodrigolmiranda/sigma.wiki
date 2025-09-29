@@ -1,5 +1,11 @@
 # Feature Acceptance Matrix
 
+> **Status:** Active
+> **Owner:** Product Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Purpose
 
 Trace feature scope → acceptance criteria → metrics.

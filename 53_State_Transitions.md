@@ -1,5 +1,11 @@
 # State Transitions
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Poll Lifecycle
 
 Draft -> Active -> Closed -> Archived

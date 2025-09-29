@@ -1,5 +1,11 @@
 # Retention Policies
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Data Class | Default Retention | Rationale | Notes |
 |------------|-------------------|----------|-------|
 | Raw Message Content | 90 days | Minimise PII risk | Hash persists |

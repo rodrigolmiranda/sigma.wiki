@@ -1,5 +1,11 @@
 # Pricing Model
 
+> **Status:** Active
+> **Owner:** Product Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Overview
 
 Hybrid base subscription + usage + add-on modules.

@@ -1,5 +1,11 @@
 # Impact Matrix
 
+> **Status:** Active
+> **Owner:** Product Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Purpose: Traceability across pages → actions → events → aggregates → metrics → (future) tests. Used for impact analysis & automated dependency graph.
 
 | Page ID | Action IDs (subset) | Events Emitted | Aggregates Touched | Metrics Affected | Test Hooks (planned) |

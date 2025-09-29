@@ -1,5 +1,11 @@
 # Playbook: Broadcasts Module
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Step | Action | Validation |
 |------|--------|-----------|
 | 1 | Compose broadcast | Content validated per platform |

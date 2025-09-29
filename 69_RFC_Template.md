@@ -1,5 +1,11 @@
 # RFC Template
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ```text
 Title: <Concise change title>
 Date: YYYY-MM-DD

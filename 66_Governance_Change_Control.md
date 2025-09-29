@@ -1,5 +1,11 @@
 # Governance & Change Control
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Current Documentation Version: doc-v1.0.0
 
 | Artefact | Owner | Review Cadence |

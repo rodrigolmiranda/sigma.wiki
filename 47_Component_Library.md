@@ -1,5 +1,11 @@
 # Component Library
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Component | Props (Key) | Usage Notes |
 |-----------|-------------|-------------|
 | DataTable | columns, dataSource, loading | Virtualisation after 1k rows |

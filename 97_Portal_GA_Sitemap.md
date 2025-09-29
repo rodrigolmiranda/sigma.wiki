@@ -1,5 +1,11 @@
 # Global Admin Portal Sitemap
 
+> **Status:** Active
+> **Owner:** QA Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Portal ID: PORTAL_GLOBAL_ADMIN ("GA")
 
 Scope: Internal / owner-level multi-tenant administration: tenants, plans, revenue, platform health, compliance, rollouts.

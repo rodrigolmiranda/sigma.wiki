@@ -1,5 +1,11 @@
 # Personas
 
+> **Status:** Active
+> **Owner:** Product Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Overview
 
 Personas guide requirement priority, UX tone, and RBAC defaults. Empathy mapping deepens domain event design.

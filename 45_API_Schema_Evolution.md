@@ -1,5 +1,11 @@
 # API Schema Evolution
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Principles: Backward compatibility, additive changes, deprecation warnings.
 
 ## Change Process

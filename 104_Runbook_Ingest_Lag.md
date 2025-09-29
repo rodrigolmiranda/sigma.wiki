@@ -1,5 +1,11 @@
 # Runbook: Ingest Lag
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Symptom | Possible Cause | Action |
 |---------|----------------|-------|
 | High queue depth | Worker saturation | Scale workers |

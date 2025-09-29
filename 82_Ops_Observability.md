@@ -1,5 +1,11 @@
 # Dashboards Spec
 
+> **Status:** Active
+> **Owner:** DevOps Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Dashboard | Widgets | Refresh | Notes |
 |-----------|---------|---------|-------|
 | Engagement Overview | Active users, messages trend, poll engagement | 5m | Phase 1 |

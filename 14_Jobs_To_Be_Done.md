@@ -1,5 +1,11 @@
 # Jobs To Be Done
 
+> **Status:** Active
+> **Owner:** Product Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## JTBD Statements
 
 1. When I need to understand if the community is active this week, I want a consolidated engagement snapshot so I can decide if intervention (poll, broadcast) is needed.

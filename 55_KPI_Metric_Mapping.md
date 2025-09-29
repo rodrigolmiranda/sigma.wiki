@@ -1,5 +1,11 @@
 # KPI ↔ Metric Mapping
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | KPI | Definition | Source Events | Derived Table/Field |
 |-----|------------|---------------|---------------------|
 | Poll Engagement Rate | Unique voters / eligible members | `poll.vote.recorded` + roster snapshot | `poll_metrics.engagement_rate` |

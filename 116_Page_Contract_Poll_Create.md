@@ -1,5 +1,11 @@
 # Page Contract: Poll Create
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Purpose: Create multi-platform poll.
 
 ## UI Components

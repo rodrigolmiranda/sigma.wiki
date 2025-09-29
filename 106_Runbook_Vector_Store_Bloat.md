@@ -1,5 +1,11 @@
 # Runbook: Vector Store Bloat
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Symptom | Cause | Action |
 |---------|-------|-------|
 | Storage growth > plan | Stale embeddings | Run compaction job |

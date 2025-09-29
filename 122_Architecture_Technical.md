@@ -1,5 +1,11 @@
 # Technical & Architecture (v2025-09-27)
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 Stack: **C# .NET 10 (C# 14)**, **GraphQL (Hot Chocolate)** (GraphQL-first), ASP.NET Minimal APIs (only for webhooks/health/internal callbacks), **EF Core + PostgreSQL**, **pgvector** (P2), **Azure Storage Queues/Functions**, **Blob**, **Key Vault**, **App Insights**. Optional **.NET Aspire** for dev orchestration.
 
 ## 0. Guiding Principles

@@ -1,5 +1,11 @@
 # Security & Privacy Controls
 
+> **Status:** Active
+> **Owner:** Security Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Control Area | Implementation |
 |--------------|----------------|
 | AuthN | OIDC provider integration |

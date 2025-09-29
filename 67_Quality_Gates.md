@@ -1,5 +1,11 @@
 # Quality Gates
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Gate | Threshold | Enforcement |
 |------|-----------|-------------|
 | Lint | 0 errors | CI step |

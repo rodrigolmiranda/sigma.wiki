@@ -1,5 +1,11 @@
 # Caching Strategy
 
+> **Status:** Active
+> **Owner:** Architecture Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Layer | Data | Strategy | Invalidation |
 |-------|------|----------|-------------|
 | API (Phase 2) | Poll tallies | Redis key poll:{id}:tally | Vote event pub/sub |

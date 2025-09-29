@@ -1,5 +1,11 @@
 # Runbook: Queue Saturation
 
+> **Status:** Active
+> **Owner:** Operations Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 | Symptom | Cause | Remediation |
 |---------|-------|------------|
 | Messages > threshold | Ingest spike | Temporarily raise scaling floor |

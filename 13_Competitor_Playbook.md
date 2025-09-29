@@ -1,5 +1,11 @@
 # Competitor Playbook
 
+> **Status:** Active
+> **Owner:** Product Team
+> **Last updated:** 2025-09-29
+> **Scope:** AS-IS
+
+
 ## Purpose
 
 Operational responses to competitor moves.
