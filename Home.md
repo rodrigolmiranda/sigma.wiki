@@ -2,7 +2,21 @@
 
 Welcome. This wiki documents the **AS-IS** (current) behaviour of the platform.
 
-## Start Here
+## ⭐ MVP PLAN — START HERE
+
+**👉 [MVP Plan](00_MVP_PLAN) - Phase 1 Scope, Features, Timeline, Success Metrics**
+
+This is the definitive guide for what we're building in Phase 1:
+- Telegram + WhatsApp support
+- Automated summaries (viral growth driver)
+- Top contributors rankings (competitive parity)
+- Polls, broadcasts, guardian moderation
+- White-label addon monetization
+- Target: 10 paying customers, $380+ MRR
+
+## Core Documentation
+
+### Start Here
 - [Business Overview](10_Business_Overview)
 - [System Context](40_Architecture_Context)
 - [Global Admin — Sitemap](97_Portal_GA_Sitemap)

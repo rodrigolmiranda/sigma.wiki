@@ -1,6 +1,7 @@
 # Documentation
 
 - [Home](Home)
+- **⭐ MVP Plan** → [MVP Plan](00_MVP_PLAN)
 - **Business**
   - [Business Overview](10_Business_Overview)
   - [Capabilities & Personas](20_Capabilities_and_Personas)
