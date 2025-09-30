@@ -544,6 +544,168 @@ Run `./validate_docs.sh` to check:
 
 ---
 
+## 22) Visualization Best Practices
+
+### When to Use Diagrams
+
+**Always prefer visual-first approach:** Show the flow/structure with a diagram, then explain with text.
+
+| Diagram Type | Use When | Example Docs | Tools |
+|--------------|----------|--------------|-------|
+| **Sequence Diagram** | Showing interactions between systems/components over time | [Runtime Sequences](44_Architecture_Runtime_Sequences), [Summary Posts](89f_Playbook_Summary_Posts) | Mermaid `sequenceDiagram` |
+| **Flowchart** | Showing decision trees, business processes, user journeys | [Pricing Decision Tree](17_Pricing_Model), [User Flows](PG_TW_88_Summary_Settings) | Mermaid `graph TB` |
+| **Class/Aggregate Diagram** | Showing domain models, entity relationships | [Domain Contexts](50_Domain_Bounded_Contexts), [Data Model](60_Data_Logical_Model) | Mermaid `classDiagram` |
+| **State Diagram** | Showing entity lifecycle, status transitions | [State Transitions](53_State_Transitions) | Mermaid `stateDiagram` |
+| **Architecture Diagram** | Showing system structure, containers, deployment | [Architecture Context](40_Architecture_Context), [Containers](41_Architecture_Containers) | Mermaid `graph` |
+| **Timeline/Gantt** | Showing phasing, roadmap, schedules | [Strategy Phasing](16_Strategy_Phasing) | Mermaid `gantt` |
+
+### Mermaid Syntax Quick Reference
+
+**Sequence diagram:**
+```markdown
+\`\`\`mermaid
+sequenceDiagram
+    participant User
+    participant API
+    User->>API: Request
+    API-->>User: Response
+\`\`\`
+```
+
+**Flowchart:**
+```markdown
+\`\`\`mermaid
+graph TB
+    A[Start] --> B{Decision?}
+    B -->|Yes| C[Action 1]
+    B -->|No| D[Action 2]
+\`\`\`
+```
+
+**State diagram:**
+```markdown
+\`\`\`mermaid
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Published
+    Published --> Archived
+\`\`\`
+```
+
+### Diagram Quality Standards
+
+**Required elements:**
+- Clear labels on all nodes
+- Directional arrows showing flow
+- Legend if using colors/symbols
+- Title or caption explaining purpose
+
+**Good practices:**
+- Keep diagrams focused (single purpose)
+- Use consistent styling across docs
+- Include both high-level and detailed views where appropriate
+- Show error/exception paths in workflows
+
+---
+
+## 23) SDK & Integration Documentation Standards
+
+For documenting SDKs, APIs, and integrations (like [SDK Widgets](47b_SDK_Embeddable_Widgets), [LNHub Integration](99_Future_State/127_Integration_LNHub_LMS)).
+
+### Required Sections
+
+1. **Quick Start** - Copy-paste code that works immediately
+2. **Authentication** - How to get and use credentials
+3. **Code Examples** - Real, runnable examples
+4. **Error Handling** - Common errors and solutions
+5. **API Reference** - Endpoint documentation
+6. **Use Cases** - Concrete scenarios with code
+
+### Code Example Standards
+
+**Must be:**
+- ✅ **Runnable** - Copy-paste should work
+- ✅ **Complete** - Include imports, setup, cleanup
+- ✅ **Realistic** - Use realistic data, not "foo/bar"
+- ✅ **Commented** - Explain non-obvious parts
+
+**Example (good):**
+```javascript
+// Initialize SDK with your API key
+SigmaSDK.init({
+    apiKey: 'sk_live_abc123...',  // Get from Settings → API Keys
+    theme: 'light'
+});
+
+// Render engagement widget
+SigmaSDK.render('engagement', {
+    container: '#engagement-widget',  // CSS selector
+    period: '7d',                      // Last 7 days
+    showComparison: true              // Show % change
+});
+```
+
+**Example (bad):**
+```javascript
+// Initialize
+sdk.init(key);
+sdk.render('widget');
+```
+
+### Authentication Documentation
+
+**Always include:**
+- How to generate credentials (step-by-step with screenshots)
+- Security best practices (what NOT to do)
+- Credential types and when to use each
+- Revocation/rotation process
+
+### Error Handling
+
+**Document:**
+- All possible error codes
+- Causes for each error
+- Step-by-step solutions
+- Code examples showing try/catch
+
+**Example:**
+```markdown
+| Error Code | Cause | Solution |
+|------------|-------|----------|
+| `SIGMA_AUTH_INVALID` | API key wrong or revoked | Check key in portal Settings → API Keys |
+| `SIGMA_RATE_LIMIT` | Too many requests | Upgrade tier or implement exponential backoff |
+```
+
+### API Endpoint Documentation
+
+**Required fields:**
+- Method (GET/POST/etc)
+- URL with parameters
+- Request headers
+- Request body (JSON schema)
+- Response format (JSON example)
+- Error responses
+- Rate limits
+
+**Example:**
+```markdown
+#### GET /api/public/stats/:tenantId/engagement
+
+**Authentication:** Bearer token in `Authorization` header
+
+**Response:**
+\`\`\`json
+{
+    "period": { "start": "2025-09-23T00:00:00Z", "end": "2025-09-30T00:00:00Z" },
+    "metrics": {
+        "messages": { "current": 1247, "previous": 1084, "change": 15.04 }
+    }
+}
+\`\`\`
+```
+
+---
+
 ← **Back:** [Home](Home)
 ↑ **Up:** [Home](Home)
 → **Next:** [Business Overview](10_Business_Overview)
