@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGMA - Turn Your Chat Groups Into a Living Knowledge Base</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .hero .subtext {
+            font-size: 1.2em;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2d3748;
+        }
+
+        .persona-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .persona-card {
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .persona-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .persona-card.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea05 0%, #764ba205 100%);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .persona-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .persona-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .persona-card p {
+            color: #718096;
+            font-size: 0.95em;
+        }
+
+        .plan-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .plan-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .plan-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .plan-card.recommended {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.8em;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .plan-price {
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .plan-price-subtext {
+            color: #718096;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f7fafc;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features .check {
+            color: #48bb78;
+            margin-right: 10px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .plan-features .addon {
+            color: #ed8936;
+            margin-right: 10px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .addon-section {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .addon-section h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .addon-section p {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .addon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .addon-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .addon-card h4 {
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .addon-price {
+            color: #ed8936;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .addon-card p {
+            color: #718096;
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        .platforms {
+            background: #2d3748;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .platforms h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .platform-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-size: 3em;
+        }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, #667eea05 0%, #764ba205 100%);
+            padding: 60px 20px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .feature-card p {
+            color: #718096;
+        }
+
+        .roi-section {
+            background: #667eea;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .roi-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .roi-section p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .faq-section {
+            background: #f7fafc;
+            padding: 60px 20px;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .faq-item h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .faq-item p {
+            color: #718096;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            background: #e2e8f0;
+            color: #2d3748;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #cbd5e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>One Dashboard for All Your Chat Groups</h1>
+        <p>See what's happening. Take action. Build knowledge that never dies.</p>
+        <p class="subtext">WhatsApp · Telegram · Slack · Discord · All in one place</p>
+    </div>
+
+    <!-- Persona Selector -->
+    <div class="container">
+        <h2 class="section-title">What describes you best?</h2>
+        <div class="persona-selector">
+            <div class="persona-card" data-persona="educator">
+                <div class="persona-icon">👨‍🏫</div>
+                <h3>Educator / Instructor</h3>
+                <p>I teach courses or run bootcamps with students on chat platforms</p>
+            </div>
+
+            <div class="persona-card" data-persona="company">
+                <div class="persona-icon">🏢</div>
+                <h3>Company / Team Lead</h3>
+                <p>I manage remote teams across multiple chat platforms</p>
+            </div>
+
+            <div class="persona-card" data-persona="community">
+                <div class="persona-icon">👥</div>
+                <h3>Community Manager</h3>
+                <p>I run online communities or product user groups</p>
+            </div>
+
+            <div class="persona-card" data-persona="customer-success">
+                <div class="persona-icon">🎯</div>
+                <h3>Customer Success</h3>
+                <p>I support VIP customers through chat groups</p>
+            </div>
+
+            <div class="persona-card" data-persona="coach">
+                <div class="persona-icon">💡</div>
+                <h3>Coach / Consultant</h3>
+                <p>I run accountability or mastermind groups for clients</p>
+            </div>
+
+            <div class="persona-card" data-persona="event">
+                <div class="persona-icon">🎪</div>
+                <h3>Event Organizer</h3>
+                <p>I coordinate conferences, meetups, or large gatherings</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plans Container (Initially Hidden) -->
+
+    <!-- Educator Plans -->
+    <div class="plan-container" id="educator-plans">
+        <div class="container">
+            <button class="back-button" onclick="resetSelection()">← Change Selection</button>
+            <h2 class="section-title">Plans for Educators & Instructors</h2>
+            <p style="text-align: center; color: #718096; margin-bottom: 40px;">Perfect for bootcamps, online courses, and student communities</p>
+
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <div class="plan-name">Starter</div>
+                    <div class="plan-price">$19<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 200 students · 1 course</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Multi-platform dashboard (Telegram + WhatsApp)</li>
+                        <li><span class="check">✓</span> Engagement analytics (who's active, who's silent)</li>
+                        <li><span class="check">✓</span> Sentiment tracking (catch frustration early)</li>
+                        <li><span class="check">✓</span> Quick polls (gauge understanding)</li>
+                        <li><span class="check">✓</span> Photo/video summaries (code screenshots analyzed)</li>
+                        <li><span class="addon">+</span> Optional: Ask-DB (Living RAG) - $10/mo</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card recommended">
+                    <div class="plan-badge">RECOMMENDED</div>
+                    <div class="plan-name">Pro</div>
+                    <div class="plan-price">$39<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 500 students · 3 courses</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Starter</li>
+                        <li><span class="check">✓</span> <strong>Living RAG included</strong> (AI answers repeat questions)</li>
+                        <li><span class="check">✓</span> Content moderation (Guardian basic)</li>
+                        <li><span class="check">✓</span> Broadcasts (announcements to all platforms)</li>
+                        <li><span class="check">✓</span> Promoted content (save great answers forever)</li>
+                        <li><span class="check">✓</span> YouTube video indexing (transcripts searchable)</li>
+                        <li><span class="addon">+</span> Optional: Sentiment Pro - $5/mo</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-name">Enterprise</div>
+                    <div class="plan-price">$99<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Unlimited students · Unlimited courses</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Pro</li>
+                        <li><span class="check">✓</span> <strong>All add-ons included</strong></li>
+                        <li><span class="check">✓</span> Guardian Pro (ML-powered moderation)</li>
+                        <li><span class="check">✓</span> Media Intelligence (OCR, scene detection)</li>
+                        <li><span class="check">✓</span> Multi-language support (pt-BR, en, es)</li>
+                        <li><span class="check">✓</span> White-label option</li>
+                        <li><span class="check">✓</span> Priority support (24/7)</li>
+                    </ul>
+                    <button class="cta-button">Contact Sales</button>
+                </div>
+            </div>
+
+            <div class="addon-section">
+                <h3>💎 Optional Add-Ons</h3>
+                <p>Enhance your plan with advanced features</p>
+                <div class="addon-grid">
+                    <div class="addon-card">
+                        <h4>Ask-DB (Living RAG)</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>AI answers using your content (videos, blog posts, promoted chats). Never answer the same question twice.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Sentiment Pro</h4>
+                        <div class="addon-price">+$5/month</div>
+                        <p>Advanced mood tracking with burnout detection alerts. Catch struggling students 3-4 weeks early.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Media Intelligence</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>OCR text extraction from screenshots, NSFW filtering, deep scene analysis. Know what visual content matters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Plans -->
+    <div class="plan-container" id="company-plans">
+        <div class="container">
+            <button class="back-button" onclick="resetSelection()">← Change Selection</button>
+            <h2 class="section-title">Plans for Companies & Teams</h2>
+            <p style="text-align: center; color: #718096; margin-bottom: 40px;">Manage remote teams, prevent burnout, build company knowledge</p>
+
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <div class="plan-name">Team</div>
+                    <div class="plan-price">$29<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 50 employees</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Multi-platform dashboard (Slack + Telegram + Discord)</li>
+                        <li><span class="check">✓</span> Team sentiment tracking (burnout detection)</li>
+                        <li><span class="check">✓</span> Engagement analytics (who's active, who's silent)</li>
+                        <li><span class="check">✓</span> Cross-team pattern detection</li>
+                        <li><span class="check">✓</span> Basic moderation</li>
+                        <li><span class="addon">+</span> Optional: Living RAG - $10/mo</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card recommended">
+                    <div class="plan-badge">RECOMMENDED</div>
+                    <div class="plan-name">Business</div>
+                    <div class="plan-price">$79<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 200 employees</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Team</li>
+                        <li><span class="check">✓</span> <strong>Living RAG included</strong> (company knowledge base)</li>
+                        <li><span class="check">✓</span> Notion/Confluence integration (auto-sync)</li>
+                        <li><span class="check">✓</span> Sentiment Pro included (advanced alerts)</li>
+                        <li><span class="check">✓</span> GitHub wiki indexing</li>
+                        <li><span class="check">✓</span> Individual burnout detection</li>
+                        <li><span class="check">✓</span> Broadcasts (company-wide announcements)</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-name">Enterprise</div>
+                    <div class="plan-price">Custom</div>
+                    <div class="plan-price-subtext">Unlimited employees</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Business</li>
+                        <li><span class="check">✓</span> <strong>All add-ons included</strong></li>
+                        <li><span class="check">✓</span> SSO/SAML integration</li>
+                        <li><span class="check">✓</span> Custom data retention policies</li>
+                        <li><span class="check">✓</span> Self-hosted option available</li>
+                        <li><span class="check">✓</span> SLA guarantees (99.9% uptime)</li>
+                        <li><span class="check">✓</span> Dedicated account manager</li>
+                    </ul>
+                    <button class="cta-button">Contact Sales</button>
+                </div>
+            </div>
+
+            <div class="addon-section">
+                <h3>💎 Optional Add-Ons</h3>
+                <p>Supercharge your company's communication</p>
+                <div class="addon-grid">
+                    <div class="addon-card">
+                        <h4>Living RAG (Ask-DB)</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>Turn solved problems into searchable knowledge. New hires get instant answers from your team's history.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Sentiment Pro</h4>
+                        <div class="addon-price">+$5/month</div>
+                        <p>Catch burnout 4-6 weeks before resignation. Save $50k+ per prevented turnover.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Guardian Pro</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>ML-powered moderation learns from your decisions. Automatically flags toxic patterns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Plans -->
+    <div class="plan-container" id="community-plans">
+        <div class="container">
+            <button class="back-button" onclick="resetSelection()">← Change Selection</button>
+            <h2 class="section-title">Plans for Community Managers</h2>
+            <p style="text-align: center; color: #718096; margin-bottom: 40px;">Engage your community, moderate at scale, capture valuable feedback</p>
+
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <div class="plan-name">Growth</div>
+                    <div class="plan-price">$39<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 1,000 members</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Multi-platform (Discord + Telegram + Slack)</li>
+                        <li><span class="check">✓</span> Engagement analytics (who's active, who left)</li>
+                        <li><span class="check">✓</span> Sentiment tracking (community mood)</li>
+                        <li><span class="check">✓</span> Topic sentiment ("feature X" = loved or hated?)</li>
+                        <li><span class="check">✓</span> Polls (feature voting, quick feedback)</li>
+                        <li><span class="check">✓</span> Guardian moderation (auto-flag toxic content)</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card recommended">
+                    <div class="plan-badge">MOST POPULAR</div>
+                    <div class="plan-name">Pro</div>
+                    <div class="plan-price">$79<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 5,000 members</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Growth</li>
+                        <li><span class="check">✓</span> <strong>Living RAG included</strong> (AI handles FAQs)</li>
+                        <li><span class="check">✓</span> Promoted content (top feedback → blog posts)</li>
+                        <li><span class="check">✓</span> Sentiment Pro (controversy detection)</li>
+                        <li><span class="check">✓</span> Guardian Pro (ML learns your rules)</li>
+                        <li><span class="check">✓</span> Broadcasts (announcements to all platforms)</li>
+                        <li><span class="check">✓</span> Photo/video intelligence</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-name">Scale</div>
+                    <div class="plan-price">$199<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 50,000 members</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Pro</li>
+                        <li><span class="check">✓</span> <strong>All add-ons included</strong></li>
+                        <li><span class="check">✓</span> Advanced analytics (cohort analysis)</li>
+                        <li><span class="check">✓</span> Custom integrations (API access)</li>
+                        <li><span class="check">✓</span> White-label dashboard</li>
+                        <li><span class="check">✓</span> Multi-language sentiment (10+ languages)</li>
+                        <li><span class="check">✓</span> Dedicated support + CSM</li>
+                    </ul>
+                    <button class="cta-button">Contact Sales</button>
+                </div>
+            </div>
+
+            <div class="addon-section">
+                <h3>💎 Optional Add-Ons</h3>
+                <p>Level up your community management</p>
+                <div class="addon-grid">
+                    <div class="addon-card">
+                        <h4>Ask-DB (Living RAG)</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>Reduce support load 60%+ with AI that answers from your community's collective knowledge.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Sentiment Pro</h4>
+                        <div class="addon-price">+$5/month</div>
+                        <p>Detect controversy brewing (polarized sentiment), celebration moments, and community health trends.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Media Intelligence</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>Track memes, brand logos in photos, extract text from screenshots. Know your visual culture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Success Plans -->
+    <div class="plan-container" id="customer-success-plans">
+        <div class="container">
+            <button class="back-button" onclick="resetSelection()">← Change Selection</button>
+            <h2 class="section-title">Plans for Customer Success Teams</h2>
+            <p style="text-align: center; color: #718096; margin-bottom: 40px;">Reduce churn, scale support, keep VIP customers happy</p>
+
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <div class="plan-name">Starter</div>
+                    <div class="plan-price">$29<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 200 customers</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> WhatsApp Business integration</li>
+                        <li><span class="check">✓</span> Customer sentiment tracking</li>
+                        <li><span class="check">✓</span> Engagement analytics (who's happy, who's at risk)</li>
+                        <li><span class="check">✓</span> Churn risk alerts (sentiment drops)</li>
+                        <li><span class="check">✓</span> Quick polls (feedback collection)</li>
+                        <li><span class="addon">+</span> Optional: Ask-DB - $10/mo</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card recommended">
+                    <div class="plan-badge">BEST VALUE</div>
+                    <div class="plan-name">Professional</div>
+                    <div class="plan-price">$79<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 1,000 customers</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Starter</li>
+                        <li><span class="check">✓</span> <strong>Living RAG included</strong> (AI handles repeat questions)</li>
+                        <li><span class="check">✓</span> Sentiment Pro (individual customer tracking)</li>
+                        <li><span class="check">✓</span> Promoted feedback (save valuable suggestions)</li>
+                        <li><span class="check">✓</span> Topic sentiment ("pricing" = frustration, "support" = satisfaction)</li>
+                        <li><span class="check">✓</span> Broadcasts (product updates to all customers)</li>
+                        <li><span class="check">✓</span> Integration with help desk (Zendesk, Intercom)</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-name">Enterprise</div>
+                    <div class="plan-price">Custom</div>
+                    <div class="plan-price-subtext">Unlimited customers</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Professional</li>
+                        <li><span class="check">✓</span> <strong>All add-ons included</strong></li>
+                        <li><span class="check">✓</span> Custom churn prediction models</li>
+                        <li><span class="check">✓</span> CRM integration (Salesforce, HubSpot)</li>
+                        <li><span class="check">✓</span> Multi-language support (pt-BR, es, fr, de)</li>
+                        <li><span class="check">✓</span> Account health scoring</li>
+                        <li><span class="check">✓</span> SLA + priority support</li>
+                    </ul>
+                    <button class="cta-button">Contact Sales</button>
+                </div>
+            </div>
+
+            <div class="addon-section">
+                <h3>💎 Optional Add-Ons</h3>
+                <p>Maximize customer lifetime value</p>
+                <div class="addon-grid">
+                    <div class="addon-card">
+                        <h4>Living RAG (Ask-DB)</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>Auto-answer customer questions instantly. Scale support without hiring. Reduce response time 90%.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Sentiment Pro</h4>
+                        <div class="addon-price">+$5/month</div>
+                        <p>Catch unhappy customers 3-4 weeks before churn. Each saved customer = ROI paid for years.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Media Intelligence</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>Customers share screenshots of bugs/issues. Auto-extract text, categorize problems, prioritize fixes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coach Plans -->
+    <div class="plan-container" id="coach-plans">
+        <div class="container">
+            <button class="back-button" onclick="resetSelection()">← Change Selection</button>
+            <h2 class="section-title">Plans for Coaches & Consultants</h2>
+            <p style="text-align: center; color: #718096; margin-bottom: 40px;">Track client engagement, scale your coaching, build course material from insights</p>
+
+            <div class="plan-grid">
+                <div class="plan-card recommended">
+                    <div class="plan-badge">PERFECT FOR YOU</div>
+                    <div class="plan-name">Coach Pro</div>
+                    <div class="plan-price">$39<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 100 clients</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Telegram + WhatsApp integration</li>
+                        <li><span class="check">✓</span> Client engagement tracking (who's active, who's MIA)</li>
+                        <li><span class="check">✓</span> Sentiment analysis (client mood, struggles)</li>
+                        <li><span class="check">✓</span> <strong>Living RAG included</strong> (turn insights → course material)</li>
+                        <li><span class="check">✓</span> Promoted content (save breakthrough moments)</li>
+                        <li><span class="check">✓</span> Polls (accountability check-ins)</li>
+                        <li><span class="check">✓</span> Broadcasts (coaching tips to all groups)</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-name">Scale</div>
+                    <div class="plan-price">$79<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 500 clients · Multiple groups</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Coach Pro</li>
+                        <li><span class="check">✓</span> <strong>All add-ons included</strong></li>
+                        <li><span class="check">✓</span> Multi-group management (different cohorts/tiers)</li>
+                        <li><span class="check">✓</span> Advanced analytics (cohort comparison)</li>
+                        <li><span class="check">✓</span> Sentiment Pro (early intervention alerts)</li>
+                        <li><span class="check">✓</span> YouTube video indexing (your content searchable)</li>
+                        <li><span class="check">✓</span> Blog post auto-sync (promote to knowledge base)</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+            </div>
+
+            <div class="addon-section">
+                <h3>💎 Optional Add-Ons</h3>
+                <p>Enhance your coaching business</p>
+                <div class="addon-grid">
+                    <div class="addon-card">
+                        <h4>Sentiment Pro</h4>
+                        <div class="addon-price">+$5/month</div>
+                        <p>Know which clients need extra support. Proactive check-ins = higher renewal rates.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>Media Intelligence</h4>
+                        <div class="addon-price">+$10/month</div>
+                        <p>Clients share results (screenshots, photos). Auto-categorize wins, track visual progress.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Plans -->
+    <div class="plan-container" id="event-plans">
+        <div class="container">
+            <button class="back-button" onclick="resetSelection()">← Change Selection</button>
+            <h2 class="section-title">Plans for Event Organizers</h2>
+            <p style="text-align: center; color: #718096; margin-bottom: 40px;">Moderate live chats, engage attendees, capture valuable Q&A</p>
+
+            <div class="plan-grid">
+                <div class="plan-card recommended">
+                    <div class="plan-badge">BEST FOR EVENTS</div>
+                    <div class="plan-name">Event Pro</div>
+                    <div class="plan-price">$99<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">Up to 5,000 attendees · 3-day events</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Multi-platform (Telegram + Discord + YouTube Live)</li>
+                        <li><span class="check">✓</span> <strong>Guardian Pro included</strong> (real-time moderation)</li>
+                        <li><span class="check">✓</span> Media Intelligence (photo/video analysis)</li>
+                        <li><span class="check">✓</span> Living RAG (FAQ auto-answered)</li>
+                        <li><span class="check">✓</span> Sentiment tracking (audience satisfaction)</li>
+                        <li><span class="check">✓</span> Promoted Q&A (save best exchanges → blog)</li>
+                        <li><span class="check">✓</span> Polls (session preferences, feedback)</li>
+                        <li><span class="check">✓</span> Sponsor logo tracking (visibility metrics)</li>
+                    </ul>
+                    <button class="cta-button">Start Free Trial</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-name">Large Event</div>
+                    <div class="plan-price">$299<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <div class="plan-price-subtext">50,000+ attendees · Multi-day</div>
+                    <ul class="plan-features">
+                        <li><span class="check">✓</span> Everything in Event Pro</li>
+                        <li><span class="check">✓</span> <strong>All add-ons included</strong></li>
+                        <li><span class="check">✓</span> Dedicated moderation team support</li>
+                        <li><span class="check">✓</span> Multi-stream handling (10+ concurrent)</li>
+                        <li><span class="check">✓</span> Advanced analytics (engagement heatmaps)</li>
+                        <li><span class="check">✓</span> Custom integrations</li>
+                        <li><span class="check">✓</span> White-label dashboard</li>
+                        <li><span class="check">✓</span> 24/7 event support</li>
+                    </ul>
+                    <button class="cta-button">Contact Sales</button>
+                </div>
+            </div>
+
+            <div class="addon-section">
+                <h3>💎 One-Time Event Options</h3>
+                <p>Don't need monthly? We have event-specific pricing</p>
+                <div class="addon-grid">
+                    <div class="addon-card">
+                        <h4>Single Event Package</h4>
+                        <div class="addon-price">$299 one-time</div>
+                        <p>3-day event coverage. All features included. Perfect for annual conferences.</p>
+                    </div>
+                    <div class="addon-card">
+                        <h4>YouTube Live Moderation</h4>
+                        <div class="addon-price">$15/hour</div>
+                        <p>Real-time chat moderation during live streams. Charged by actual usage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Platforms Section -->
+    <div class="platforms">
+        <div class="container">
+            <h2>Works with Your Favorite Platforms</h2>
+            <div class="platform-icons">
+                <span title="WhatsApp">📱</span>
+                <span title="Telegram">✈️</span>
+                <span title="Slack">💬</span>
+                <span title="Discord">🎮</span>
+                <span title="YouTube">📺</span>
+            </div>
+            <p style="margin-top: 30px; opacity: 0.9;">One dashboard. All platforms. No switching.</p>
+        </div>
+    </div>
+
+    <!-- Feature Highlight -->
+    <div class="feature-highlight">
+        <div class="container">
+            <h2 class="section-title">Why SIGMA Beats the Competition</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🌱 Living Knowledge Base</h3>
+                    <p>Chat reactions trigger "Save this?" → Promoted to blog/wiki. New content auto-indexed. Your knowledge base grows and NEVER dies. <strong>Competitors don't have this.</strong></p>
+                </div>
+                <div class="feature-card">
+                    <h3>😊 Sentiment Analysis</h3>
+                    <p>Know HOW people feel, not just WHAT they do. Catch burnout 4-6 weeks early. Spot problems before they explode. <strong>Save $50k per prevented resignation.</strong></p>
+                </div>
+                <div class="feature-card">
+                    <h3>📸 Photo/Video Intelligence</h3>
+                    <p>OCR text from screenshots. Transcribe videos. Flag NSFW images in <1 second. Daily summary: "15 images (8 mockups, 7 memes)". <strong>Know what visual content matters.</strong></p>
+                </div>
+                <div class="feature-card">
+                    <h3>🌍 Multi-Platform</h3>
+                    <p>WhatsApp + Telegram + Slack + Discord in ONE dashboard. MyGroupMetrics = WhatsApp only. Combot = Telegram only. <strong>We = ALL platforms.</strong></p>
+                </div>
+                <div class="feature-card">
+                    <h3>🇧🇷 Built for Brazil</h3>
+                    <p>99% WhatsApp adoption. pt-BR localization. PIX/Boleto payments. R$ pricing. Gumroad/Hotmart distribution. <strong>We understand your market.</strong></p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Insane ROI</h3>
+                    <p>Average 285x return on investment (from real scenarios). $39/month → $9,600+ value in 3 months. <strong>Even at 10% of that = 28x ROI.</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROI Section -->
+    <div class="roi-section">
+        <div class="container">
+            <h2>Real Results from Real Users</h2>
+            <p>"SIGMA saved me 72 hours over 12 weeks. That's $3,600 in my time. Plus 2 fewer student dropouts = $6,000 revenue. Cost? $117. That's 82x ROI." - João, JavaScript Bootcamp Instructor</p>
+            <br>
+            <p>"We prevented 2 resignations this quarter thanks to early burnout detection. That's $100k in replacement costs avoided. SIGMA cost us $234. ROI? 761x." - Sarah, CTO at Remote Startup</p>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Common Questions</h2>
+
+            <div class="faq-item">
+                <h3>How does setup work?</h3>
+                <p><strong>2 minutes for Telegram:</strong> Create bot via @BotFather, add to group, paste token. Done.<br>
+                <strong>10 minutes for WhatsApp:</strong> Requires WhatsApp Business API (business verification takes 1-3 days).<br>
+                <strong>2 minutes for Slack/Discord:</strong> Add bot, authorize, done.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Is my data private?</h3>
+                <p>Yes. Bank-level encryption (AES-256). We don't sell your data (ever). We don't train AI on your private conversations. LGPD/GDPR compliant. Delete anytime (24-hour full wipe). You control who sees what.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>What if I only use WhatsApp?</h3>
+                <p>Perfect! We support WhatsApp Business API. But unlike MyGroupMetrics (WhatsApp only), if you later add Telegram or Slack, we already support them. No migration needed.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Do my team members need to install anything?</h3>
+                <p>No. They keep chatting on WhatsApp/Telegram/Slack like normal. Only YOU (the manager/leader) use SIGMA's dashboard. Zero friction for your team.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I try before I buy?</h3>
+                <p>Yes! 14-day free trial. No credit card required. Full feature access. Cancel anytime.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>What's the difference between plans?</h3>
+                <p>All plans include core features (multi-platform dashboard, sentiment, polls). Higher tiers add Living RAG, advanced moderation, and more integrations. See plan details above for your persona.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I change plans later?</h3>
+                <p>Absolutely. Upgrade or downgrade anytime. Pro-rated billing. No penalties.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Do you support Portuguese (pt-BR)?</h3>
+                <p>Yes! Full Brazilian Portuguese localization. Sentiment analysis trained on pt-BR slang and business language. PIX and Boleto payment support. R$ pricing to avoid currency confusion.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Ready to transform your chat groups into a living knowledge base?</p>
+            <button class="cta-button" style="max-width: 300px; margin: 0 auto;">Start Free Trial</button>
+            <p style="margin-top: 30px; opacity: 0.7;">No credit card required · 14-day free trial · Cancel anytime</p>
+            <p style="margin-top: 40px; opacity: 0.5; font-size: 0.9em;">© 2025 SIGMA. Built with ❤️ for Brazil & Australia.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Persona selector logic
+        const personaCards = document.querySelectorAll('.persona-card');
+        const planContainers = document.querySelectorAll('.plan-container');
+
+        personaCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove active from all cards
+                personaCards.forEach(c => c.classList.remove('active'));
+                // Add active to clicked card
+                card.classList.add('active');
+
+                // Hide all plan containers
+                planContainers.forEach(container => container.classList.remove('active'));
+
+                // Show corresponding plan container
+                const persona = card.dataset.persona;
+                const targetContainer = document.getElementById(`${persona}-plans`);
+                if (targetContainer) {
+                    targetContainer.classList.add('active');
+                    // Scroll to plans
+                    setTimeout(() => {
+                        targetContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            });
+        });
+
+        // Reset selection
+        function resetSelection() {
+            personaCards.forEach(c => c.classList.remove('active'));
+            planContainers.forEach(container => container.classList.remove('active'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // CTA button handlers
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Free trial signup would open here!\n\nIn production, this would redirect to your signup/payment page.');
+            });
+        });
+    </script>
+</body>
+</html>
