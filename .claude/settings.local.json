@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:mygroupmetrics.com)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: add comprehensive MVP features with viral growth strategy\n\nAdd critical missing features to achieve competitive parity and enable viral growth:\n- Automated summary posts with white-label monetization (89f_Playbook_Summary_Posts.md)\n- Top contributors rankings and leaderboards (PG_TW_40_Top_Contributors.md)\n- Summary configuration page with upsell flows (PG_TW_88_Summary_Settings.md)\n- Embeddable SDK for portal integration (47b_SDK_Embeddable_Widgets.md)\n- LNHub LMS integration vision (99_Future_State/127_Integration_LNHub_LMS.md)\n- Complete pricing model with addons and bundles (17_Pricing_Model.md)\n- Visualization and SDK documentation standards (00_documentation_guide.md)\n\nThese additions enable:\n- Viral loop: Free tier posts branded summaries → member clicks → new signups\n- Competitive parity: Rankings match MyGroupMetrics, exceed with quality metrics\n- Monetization: White-label ($15/mo) and SDK ($20/mo) addons\n- Clear MVP scope: Telegram + WhatsApp, top features for creators/admins\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git push:*)",
+      "Bash(curl:*)",
+      "Bash(sudo dd:*)",
+      "Bash(sudo chmod:*)",
+      "Bash(sudo tee:*)",
+      "Bash(sudo apt:*)",
+      "Bash(sudo apt install:*)",
+      "Bash(git commit:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
