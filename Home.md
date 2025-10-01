@@ -1,64 +1,76 @@
-# Current System — Documentation Home
+# SIGMA Product & Technology Wiki
 
-Welcome. This wiki documents the **AS-IS** (current) behaviour of the platform.
+Welcome to the consolidated, scope-aligned SIGMA documentation. This wiki replaces prior scattered docs (PRD, Architecture, Security, GTM, etc.) with a navigable, versionable single source of truth. All pages live flat in this folder for GitHub Wiki parity.
 
-## ⭐ MVP PLAN — START HERE
+## Navigation (Ordered)
 
-**👉 [MVP Plan](00_MVP_PLAN) - Phase 1 Scope, Features, Timeline, Success Metrics**
+1. [Vision Manifesto](vision_manifesto.md)
+2. [Strategy & Phasing](strategy_phasing.md)
+3. [Personas](personas.md)
+4. [Jobs To Be Done](jobs_to_be_done.md)
+5. [PRD Master](prd_master.md)
+6. [Feature Acceptance Matrix](feature_acceptance_matrix.md)
+7. [Pricing Model](pricing_model.md)
+8. [KPI ↔ Metric Mapping](kpi_metric_mapping.md)
+9. [Competitor Playbook](competitor_playbook.md)
+10. [Domain Model Overview](domain_model_overview.md)
+11. [Event Catalog](event_catalog.md)
+12. [State Transitions](state_transitions.md)
+13. [ER Diagram](er_diagram.md)
+14. [Portal Sitemap](portal_sitemap.md)
+15. [RBAC Matrix](rbac_matrix.md)
+16. Page Contracts: [Dashboard](page_contract_dashboard.md), [Poll Create](page_contract_poll_create.md), [Guardian Queue](page_contract_guardian_queue.md)
+17. [Component Library](component_library.md)
+18. [UX Patterns](ux_patterns.md)
+19. [Architecture Overview](architecture_overview.md)
+20. [Sequence Diagrams](sequence_diagrams.md)
+21. [Class & Aggregate Diagrams](class_aggregate_diagrams.md)
+22. [Scaling Plan](scaling_plan.md)
+23. [Caching Strategy](caching_strategy.md)
+24. [API Schema Evolution](api_schema_evolution.md)
+25. [Security & Privacy Controls](sec_privacy_controls.md)
+26. [Incident Response](incident_response.md)
+27. [Compliance Roadmap](compliance_roadmap.md)
+28. [Metrics Schema](metrics_schema.md)
+29. [Analytics Events Mapping](analytics_events_mapping.md)
+30. [Dashboards Spec](dashboards_spec.md)
+31. [Retention Policies](retention_policies.md)
+32. Playbooks: [Connectors](playbook_connectors.md), [Polling](playbook_polling_module.md), [Guardian](playbook_guardian_module.md), [RAG (Ask‑DB)](playbook_rag_module.md), [Broadcasts](playbook_broadcasts.md)
+   - 🚀 **Quick Start:** [5-Min Connector Test](quick_test_connectors.md)
+   - 📱 **Setup Guides:** [Telegram](setup_guide_telegram.md) | [WhatsApp](setup_guide_whatsapp.md)
+33. Runbooks: [Ingest Lag](runbook_ingest_lag.md), [Queue Saturation](runbook_queue_saturation.md), [Vector Store Bloat](runbook_vector_store_bloat.md), [Cost Spike](runbook_cost_spike.md)
+34. [Testing Strategy](testing_strategy.md)
+35. [Contract Testing](contract_testing.md)
+36. [Quality Gates](quality_gates.md)
+37. [Governance & Change Control](governance_change_control.md)
+38. [RFC Template](rfc_template.md)
 
-This is the definitive guide for what we're building in Phase 1:
-- Telegram + WhatsApp support
-- Automated summaries (viral growth driver)
-- Top contributors rankings (competitive parity)
-- Polls, broadcasts, guardian moderation
-- White-label addon monetization
-- Target: 10 paying customers, $380+ MRR
+## Conventions
 
-## Core Documentation
+* Every page ends with a navigation footer.
+* Event names: lowercase.dotted (e.g., `poll.vote.recorded`).
+* File naming: snake_case, no spaces.
+* Roles: Owner, Admin, Moderator, Analyst, Viewer (limited read), System (internal automation).
+* Avoid disallowed legacy LMS/SCORM terminology.
 
-### Start Here
-- [Business Overview](10_Business_Overview)
-- [System Context](40_Architecture_Context)
-- [Global Admin — Sitemap](97_Portal_GA_Sitemap)
-- [Tenant Workspace — Sitemap](97_Portal_TW_Sitemap)
+## Change Workflow
 
-## Quick Links
+1. Propose: create new RFC via `rfc_template.md` copy -> PR.
+2. Review: at least 1 product + 1 engineering approval.
+3. Merge: update affected wiki pages atomically.
+4. Tag: increment documentation version (doc-vX.Y) in `governance_change_control.md`.
 
-### Business & Requirements
-- [Capabilities & Personas](20_Capabilities_and_Personas)
-- [Functional & Non-Functional Requirements](30_Requirements_FR_and_NFR)
+## High-Level Modules
 
-### Architecture & Domain
-- [Container Architecture](41_Architecture_Containers)
-- [Domain Bounded Contexts](50_Domain_Bounded_Contexts)
-- [Integrations Catalogue](62_Integrations_Catalogue)
-
-### Security & Operations
-- [Security Threat Model](70_Security_Threat_Model)
-- [Environments](80_Ops_Environments)
-- [SLOs/SLIs](84_Ops_SLOs_SLIs)
-
-### Testing & Quality
-- [Testing Strategy](90_Testing_Strategy)
-- [Traceability Matrix](91_Traceability_Matrix)
-
-### Governance
-- [RBAC Access Model](93_RBAC_Access_Model)
-- [Dictionary (i18n) Index](94_Dictionary_Index)
-- [ID Reference Matrix](95_ID_Reference_Matrix)
-
-## Contributing
-- Keep pages concise and evidence-linked.
-- Every page: **Status • Owner • Last updated • Scope: AS-IS**.
-- See [Naming Conventions](96_Naming_Conventions) and [ID Reference Matrix](95_ID_Reference_Matrix).
-- Follow [Documentation Guide](00_documentation_guide) for standards.
-
-## Repository Information
-- **Platform:** SIGMA - Multi-platform Chat Intelligence
-- **Documentation Standard:** GitHub Wiki (no subfolders)
-- **Last Audit:** 2025-09-29
-- **Coverage:** 100+ pages documenting current system
+| Module | Purpose | Phase | Add-on? | Notes |
+|--------|---------|-------|---------|-------|
+| Connectors | Multi-platform chat ingest & normalization | 1 | Core | Slack, Discord, Telegram (YouTube opt-in, WhatsApp limited) |
+| Polls | Lightweight engagement across platforms | 1 | Core | Unified vote tally & analytics |
+| Guardian | Safety rules & future ML classification | 1 | Add-on (pro) | Rule engine now, ML Phase 2 |
+| Ask‑DB (RAG) | Knowledge Q&A over curated sources | 2 | Add-on | Vector store, retrieval orchestration |
+| Broadcasts | Multi-platform outbound messaging | 2 | Add-on | Rate limiting & per-platform adapters |
+| Analytics | Cross-module KPIs & dashboards | 1 | Core | Metrics store, aggregations |
+| Admin/Billing | Tenancy, roles, plans, invoices | 1 | Core | RBAC & metering |
 
 ---
-↑ **Up:** [Documentation Guide](00_documentation_guide)
-→ **Next:** [Business Overview](10_Business_Overview)
+Navigation: Home | Next: [Vision Manifesto](vision_manifesto.md)
